@@ -626,7 +626,22 @@ nav .badge{color:#fff;box-shadow:0 0 0 1px var(--bg);text-align:center;
     .ics-items{max-height:240px;overflow:auto;margin:8px 0 14px;overflow-wrap:anywhere}
     .ics-items>div{padding:9px 0;border-bottom:1px solid var(--line)}
     #icsPreview button:disabled{opacity:.45;cursor:default}
-    </style>
+    /* Fit the month to the visible mobile viewport without changing desktop geometry. */
+@media(max-width:580px){
+  #view[data-mobile-calendar] .calendar-week{
+    --slot:var(--mobile-slot,30px);--step:calc(var(--slot) + 2px);--inset:3px;
+  }
+  #view[data-mobile-calendar] .calendar-week>.cal-cell{height:var(--mobile-row,124px)}
+  #view[data-mobile-calendar] .calendar-week .chip{
+    height:var(--slot);font-size:var(--mobile-font,11px);line-height:var(--mobile-line,13px);
+    padding-block:1px;
+  }
+  #view[data-mobile-calendar] .calendar-week .day-marks{
+    bottom:2px;min-height:12px;font-size:var(--mobile-mark,10px);line-height:12px;
+  }
+}
+
+</style>
 <script id="theme-init">
 try{document.documentElement.dataset.theme=localStorage.getItem("yf_theme")==="dark"?"dark":localStorage.getItem("yf_theme")==="light"?"light":matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"}catch{document.documentElement.dataset.theme="light"}
 </script></head>
@@ -1174,7 +1189,7 @@ const GH = {
 let syncState = {status:"off", last:null, msg:""};
 let searchQ = "";
 let sfTime = "全部", sfStatus = "全部"; /* 搜索结果的时间/状态交叉筛选，默认不筛 */
-const APP_VERSION = "1.27.0";
+const APP_VERSION = "1.27.1";
 /* ---------- 中国法定节假日与调休（换休）标记 ----------
    内置数据来源：https://github.com/NateScarlet/holiday-cn （MIT License，Copyright (c) 2019 NateScarlet）
    该数据集依据国务院办公厅每年发布的放假安排整理；内置 2007–2027 年共 712 条（含 2006-12-30/31）。
@@ -2887,6 +2902,43 @@ async function checkUpdate(manual){
     } else if(manual){ toast("已是最新 (v"+APP_VERSION+")"); }
   }catch(e){ if(manual) toast("检查更新失败："+(e.message||e)); }
 }
+
+/* Browser chrome, device rotation and the month row count can change the space available. */
+let calendarFitFrame=0;
+function scheduleCalendarFit(){
+  cancelAnimationFrame(calendarFitFrame);
+  calendarFitFrame=requestAnimationFrame(fitMobileCalendar);
+}
+function fitMobileCalendar(){
+  const host=document.getElementById('view'),grid=host.querySelector('.cal-grid');
+  if(!matchMedia('(max-width:580px)').matches||!grid){
+    delete host.dataset.mobileCalendar;
+    return;
+  }
+  host.dataset.mobileCalendar='';
+  const viewport=window.visualViewport;
+  const bottom=viewport?viewport.offsetTop+viewport.height:window.innerHeight;
+  const dock=document.getElementById('nav').getBoundingClientRect();
+  const firstButton=document.querySelector('#nav button').getBoundingClientRect();
+  const top=grid.getBoundingClientRect().top;
+  const rows=grid.querySelectorAll('.calendar-week').length;
+  const gap=parseFloat(getComputedStyle(grid).rowGap)||0;
+  // Keep every date above the dock. On very short screens keep a readable minimum and allow scrolling.
+  const available=Math.min(bottom,firstButton.top,dock.bottom)-12-top;
+  const row=Math.max(76,Math.min(124,Math.floor((available-gap*(rows-1))/rows)));
+  const slot=Math.max(18,Math.min(30,Math.floor((row-24)/3)));
+  const line=Math.min(13,Math.max(9,(slot-2)/2));
+  host.style.setProperty('--mobile-row',row+'px');
+  host.style.setProperty('--mobile-slot',slot+'px');
+  host.style.setProperty('--mobile-font',Math.min(11,line)+'px');
+  host.style.setProperty('--mobile-line',line+'px');
+  host.style.setProperty('--mobile-mark',row<95?'9px':'10px');
+}
+window.addEventListener('resize',scheduleCalendarFit);
+window.addEventListener('orientationchange',scheduleCalendarFit);
+window.visualViewport?.addEventListener('resize',scheduleCalendarFit);
+new MutationObserver(scheduleCalendarFit).observe(document.getElementById('view'),{childList:true});
+scheduleCalendarFit();
 
 /* ---------- boot ---------- */
 render();
