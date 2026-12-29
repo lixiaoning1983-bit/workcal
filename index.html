@@ -82,6 +82,7 @@ nav .badge{color:#fff;box-shadow:0 0 0 1px var(--bg);text-align:center;
 
   /* search */
   .searchbar{display:flex;gap:8px;align-items:center;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+  .searchbar[hidden]{display:none}
   .searchbar .box{flex:1;display:flex;align-items:center;background:#f2f4f7;border:1px solid var(--line);border-radius:18px;padding:0 12px}
   .searchbar .box:focus-within{border-color:var(--blue);background:#fff}
   .searchbar .box .ic{color:var(--sub);font-size:15px;margin-right:6px}
@@ -160,6 +161,19 @@ nav .badge{color:#fff;box-shadow:0 0 0 1px var(--bg);text-align:center;
   body:has(#timePicker[open]){overflow:hidden}
   #timePicker{width:min(370px,92vw);padding:18px;border-radius:22px;border:1px solid var(--line);color:var(--txt);background:var(--card);box-shadow:0 16px 60px #0004}
   #timePicker::backdrop{background:#0008;backdrop-filter:blur(3px)}
+  body:has(#typeDialog[open]){overflow:hidden}
+  #typeDialog{width:min(380px,92vw);padding:18px;border-radius:22px;border:1px solid var(--line);color:var(--txt);background:var(--card);box-shadow:0 16px 60px #0004}
+  #typeDialog::backdrop{background:#0008;backdrop-filter:blur(3px)}
+  #typeDialog .picker-head{margin-bottom:6px}
+  #typeDialog .picker-head strong{font-size:18px}
+  .type-dialog-desc{margin:0 0 14px;line-height:1.6}
+  #typeDialog .field{margin-bottom:8px}
+  #typeDialog .field input{background:var(--bg);color:var(--txt)}
+  #typeDialog .field input:focus{outline:none;border-color:var(--blue)}
+  .type-dialog-error{color:var(--red);font-size:12.5px;font-weight:600;line-height:1.5;margin:0 0 12px}
+  .type-dialog-error[hidden]{display:none}
+  .project-fields .custom-type-hint{display:block;margin-top:5px;font-size:11px;font-weight:600;color:var(--purple);line-height:1.4;overflow-wrap:anywhere}
+  .custom-type-hint[hidden]{display:none}
   #clearTime{font-size:14px;color:var(--red);background:transparent;padding:6px;border:0;cursor:pointer}
   .time-labels{display:grid;grid-template-columns:1fr 1fr;text-align:center;color:var(--sub);font-size:13px;margin-top:14px}
   #timeHint{text-align:center;font-size:13px;min-height:20px;margin:0 0 14px}
@@ -168,6 +182,18 @@ nav .badge{color:#fff;box-shadow:0 0 0 1px var(--bg);text-align:center;
   .calendar-type-legend{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px clamp(10px,3vw,24px);margin:14px 0 12px;font-size:13px;font-weight:600}
   .calendar-type-legend>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
   .calendar-type-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+  /* 节假日与调休（换休）：淡红边框=周末/放假，淡黄边框=调休上班 */
+  :root{--hol-off:#cf2f38;--hol-off-bg:#ffe3e4;--hol-off-line:#f1b2b6;--hol-work:#2a1900;--hol-work-bg:#ffb224;--hol-work-line:#e59600;--hol-work-glow:#e5960066;--hol-work-text:#9a5600;--day-rest-border:#f2a6ad;--day-work-border:#eac05c}
+  :root[data-theme=dark]{--hol-off:#ff9f99;--hol-off-bg:#4b2023;--hol-off-line:#8f3e42;--hol-work:#271700;--hol-work-bg:#ffc15e;--hol-work-line:#ffd48a;--hol-work-glow:#ffc15e55;--hol-work-text:#ffd07a;--day-rest-border:#e58b93;--day-work-border:#e8c16b}
+  .calendar-holiday-legend{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 16px;margin:-4px 0 10px;font-size:11.5px;font-weight:600;color:var(--sub)}
+  .calendar-holiday-legend>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .border-swatch{display:inline-block;flex:none;width:17px;height:12px;border-radius:4px;border:1.5px solid var(--day-rest-border);background:color-mix(in srgb,var(--day-rest-border) 12%,transparent)}
+  .border-swatch.work{border-color:var(--day-work-border);background:color-mix(in srgb,var(--day-work-border) 12%,transparent)}
+  .hol-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:17px;height:16px;padding:0 3px;border-radius:5px;border:1px solid var(--hol-off-line);background:var(--hol-off-bg);color:var(--hol-off);font:800 10.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-style:normal;letter-spacing:0;text-shadow:none;vertical-align:middle}
+  .hol-mark.work{background:var(--hol-work-bg);border-color:var(--hol-work-line);color:var(--hol-work);box-shadow:0 1px 3px var(--hol-work-glow)}
+  .day-holiday{display:inline-flex;align-items:center;gap:6px;margin:-4px 0 12px;padding:4px 10px 4px 6px;border-radius:9px;border:1px solid var(--hol-off-line);background:var(--hol-off-bg);color:var(--hol-off);font-size:12.5px;font-weight:700;line-height:1.35}
+  .day-holiday.work{color:var(--hol-work-text);background:color-mix(in srgb,var(--hol-work-bg) 18%,var(--card));border-color:color-mix(in srgb,var(--hol-work-bg) 45%,var(--line))}
+  .day-holiday[hidden]{display:none}
   .settlement-summary{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
   .settlement-caption{font-size:12px;color:var(--sub);margin-bottom:8px}
   .settlement-parts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -228,7 +254,7 @@ nav .badge{color:#fff;box-shadow:0 0 0 1px var(--bg);text-align:center;
     min-width:0;width:100%;min-height:clamp(90px,15.3vw,110px);padding:4px;display:flex;
     flex-direction:column;justify-content:flex-start;gap:3px;cursor:pointer;overflow:hidden;
     font:inherit;user-select:none;-webkit-touch-callout:none}
-  .cal-cell.dim{background:transparent;opacity:.48;cursor:default}
+  .cal-cell.other-month{opacity:.56}
   .cal-cell .d{position:absolute;inset:0;display:grid;place-items:center;font:700 56px/1 Arial,sans-serif;
     font-size:78cqi;letter-spacing:-.055em;padding-right:.055em;color:var(--sub);opacity:.55;z-index:-1}
   .cal-cell.today{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
@@ -238,8 +264,8 @@ nav .badge{color:#fff;box-shadow:0 0 0 1px var(--bg);text-align:center;
   .day-marks{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px 4px;
     font-size:clamp(10px,17cqi,12px);font-weight:700;line-height:1.25;color:var(--blue);text-shadow:0 0 3px var(--card)}
   .day-marks span{white-space:nowrap}
-  .cal-cell.due .day-marks span:last-child{color:#ff202e}
-  :root[data-theme=light] .cal-cell.due .day-marks span:last-child{color:#d90016}
+  .cal-cell.due .day-marks .m-due{color:#ff202e}
+  :root[data-theme=light] .cal-cell.due .day-marks .m-due{color:#d90016}
   .calendar-week .chip>b,.calendar-week .chip>span{color:var(--kind,var(--other))}
   .calendar-week .delivery-day-chip>b,.calendar-week .delivery-day-chip>span{color:#ff202e}
   :root[data-theme=light] .calendar-week .delivery-day-chip>b,:root[data-theme=light] .calendar-week .delivery-day-chip>span{color:#d90016}
@@ -249,6 +275,19 @@ nav .badge{color:#fff;box-shadow:0 0 0 1px var(--bg);text-align:center;
     color:white;font:700 13px/20px Arial;min-width:23px;padding:0 4px;text-align:center;
     background:#df3047;border-radius:12px;box-shadow:0 1px 3px #0003}
   @media(max-width:580px){.calendar-week>.more{font:700 12px/18px Arial;min-width:20px;padding:0 3px}}
+  /* 节假日/调休角标：浮在卡片右上角，不占据卡片流式布局 */
+  .calendar-week>.day-badge{grid-row:1;justify-self:end;align-self:start;z-index:2;margin:2px 2px 0 0;
+    display:inline-flex;align-items:center;justify-content:center;height:16px;padding:0 4px;border-radius:5px;
+    font:800 10px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.1px;
+    white-space:nowrap;pointer-events:none;text-shadow:none;font-style:normal}
+  .calendar-week>.day-badge.off{background:var(--hol-off-bg);color:var(--hol-off);box-shadow:inset 0 0 0 1px var(--hol-off-line)}
+  .calendar-week>.day-badge.work{background:var(--hol-work-bg);color:var(--hol-work);box-shadow:0 1px 3px var(--hol-work-glow)}
+  .calendar-week>.day-badge.other-month{opacity:.58}
+  .calendar-week>.cal-cell:is(.holiday-rest,.holiday-work)>.d+.chip>b{padding-right:28px}
+  @media(max-width:580px){
+    .calendar-week>.day-badge{margin:1px 1px 0 0;height:14px;padding:0 1px;font-size:8.5px;border-radius:4px}
+    .calendar-week>.cal-cell:is(.holiday-rest,.holiday-work)>.d+.chip>b{padding-right:18px}
+  }
   .cal-cell.pressing,.item.pressing{transform:scale(.97)}
   .chip{display:block;flex:none;width:100%;font-size:12px;line-height:14px;padding:2px 5px;
     border-radius:7px;text-align:left;font-weight:600}
@@ -534,6 +573,11 @@ nav .badge{color:#fff;box-shadow:0 0 0 1px var(--bg);text-align:center;
 .months .month-card{border-color:color-mix(in srgb,var(--green) 18%,var(--edge))}
 .months .month-card::after{background:linear-gradient(115deg,var(--green),color-mix(in srgb,var(--green) 74%,transparent) 55%,var(--green));opacity:.23}
 @media(hover:hover){.cal-cell[data-date]:hover,.months .month-card:hover{border-color:var(--blue)}}
+/* 淡红边框：周末与法定放假；淡黄边框：调休上班（换休，优先于周末红色） */
+.cal-grid .cal-cell[data-date].weekend:not(.holiday-work),.cal-grid .cal-cell[data-date].holiday-rest{border-color:var(--day-rest-border)!important}
+.cal-grid .cal-cell[data-date].holiday-work{border-color:var(--day-work-border)!important}
+.calendar-week>.span-bar.other-month,.calendar-week>.more.other-month{opacity:.56}
+@media(hover:hover){.cal-cell[data-date].other-month:hover{opacity:.78}}
 
 .project-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px}
 .project-fields small{font-size:.9em}
@@ -600,7 +644,7 @@ try{document.documentElement.dataset.theme=localStorage.getItem("yf_theme")==="d
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21 15A10 10 0 0 1 9 2a10.2 10.2 0 1 0 12 13Z"/></svg>
     </button>
   </header>
-  <div class="searchbar" id="searchbar">
+  <div class="searchbar" id="searchbar" hidden>
     <div class="box"><span class="ic">⌕</span><input type="search" id="searchInput" placeholder="搜索日期 / 项目 / 客户 / 公司…" autocomplete="off" enterkeyhint="search"><button class="clr" id="searchClr" aria-label="清空">×</button></div>
     <div class="scount" id="searchCount"></div>
   </div>
@@ -642,6 +686,16 @@ try{document.documentElement.dataset.theme=localStorage.getItem("yf_theme")==="d
   <div class="age-actions"><button type="button" class="btn ghost" id="cancelTime">取消</button><button type="button" class="btn primary" id="applyTime">确定</button></div>
 </dialog>
 
+<dialog id="typeDialog" aria-labelledby="typeDialogTitle">
+  <form id="typeForm" novalidate>
+    <div class="picker-head"><strong id="typeDialogTitle">输入项目类型</strong></div>
+    <p class="muted type-dialog-desc">已选择「其他」，请填写具体的项目类型名称（最多 20 个字）。</p>
+    <div class="field"><label for="typeNameInput">具体类型</label><input id="typeNameInput" type="text" maxlength="20" autocomplete="off" enterkeyhint="done" spellcheck="false" placeholder="例如：商业广告、旅拍、证件照"></div>
+    <p id="typeNameError" class="type-dialog-error" role="alert" hidden></p>
+    <div class="age-actions"><button type="button" class="btn ghost" id="typeDialogCancel">取消</button><button type="submit" class="btn primary" id="typeDialogConfirm">确定</button></div>
+  </form>
+</dialog>
+
 <nav id="nav" aria-label="主导航">
   <button data-v="cal" class="active" aria-label="月历" title="月历" aria-current="page">
     <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -676,6 +730,7 @@ try{document.documentElement.dataset.theme=localStorage.getItem("yf_theme")==="d
 <div class="overlay" id="dayOverlay" role="dialog" aria-modal="true" aria-labelledby="dayTitle">
   <section class="sheet day-sheet">
     <div class="day-head"><h3 id="dayTitle"></h3><button id="dayClose" aria-label="关闭">×</button></div>
+    <div id="dayHoliday" class="day-holiday" hidden></div>
     <div id="dayItems"></div>
     <button class="btn primary" id="dayAdd">＋ 新增项目</button>
   </section>
@@ -691,7 +746,7 @@ try{document.documentElement.dataset.theme=localStorage.getItem("yf_theme")==="d
   <div class="field"><label for="f_client">对接客户</label><input id="f_client" list="clientList" autocomplete="off" placeholder="客户姓名"><datalist id="clientList"></datalist></div>
   <div class="field"><label for="f_time">时间<small>（选填）</small></label><input id="f_time" readonly class="wheel-input" role="button" aria-haspopup="dialog" aria-controls="timePicker" placeholder="起始—结束"><input id="f_startTime" type="hidden"><input id="f_endTime" type="hidden"><input id="f_company" type="hidden"></div>
   <div class="field"><label for="f_status">状态</label><select id="f_status"><option>已定</option><option>暂定</option><option>已结</option><option>未结</option></select></div>
-  <div class="field"><label for="f_type">类型</label><select id="f_type"><option data-kind="拍摄">拍摄</option><option data-kind="后期">后期</option><option data-kind="活动">活动</option><option data-kind="直播">直播</option><option data-kind="其他">其他</option></select></div>
+  <div class="field"><label for="f_type">类型</label><select id="f_type"><option data-kind="拍摄">拍摄</option><option data-kind="后期">后期</option><option data-kind="活动">活动</option><option data-kind="直播">直播</option><option data-kind="其他">其他</option></select><small id="customTypeHint" class="custom-type-hint" hidden></small></div>
   <div class="field"><label for="f_delivery">交付日期<small>（选填）</small></label><input type="text" readonly class="wheel-input" id="f_delivery" role="button" aria-label="项目交付日期" aria-haspopup="dialog" aria-controls="monthPicker" placeholder="选择日期"></div>
 </div>
 
@@ -1119,7 +1174,152 @@ const GH = {
 let syncState = {status:"off", last:null, msg:""};
 let searchQ = "";
 let sfTime = "全部", sfStatus = "全部"; /* 搜索结果的时间/状态交叉筛选，默认不筛 */
-const APP_VERSION = "1.23.1";
+const APP_VERSION = "1.27.0";
+/* ---------- 中国法定节假日与调休（换休）标记 ----------
+   内置数据来源：https://github.com/NateScarlet/holiday-cn （MIT License，Copyright (c) 2019 NateScarlet）
+   该数据集依据国务院办公厅每年发布的放假安排整理；内置 2007–2027 年共 712 条（含 2006-12-30/31）。
+   未来年份会在联网时向 holiday-cn 的 jsDelivr / GitHub 镜像按年拉取并缓存到本机浏览器；离线时仅使用内置与已缓存数据。 */
+const CN_HOLIDAY_EMBEDDED = {
+  "2006": "1230|0|元旦;1231|0|元旦",
+  "2007": "0101|1|元旦;0102|1|元旦;0103|1|元旦;0217|0|春节;0218|1|春节;0219|1|春节;0220|1|春节;0221|1|春节;0222|1|春节;0223|1|春节;0224|1|春节;0225|0|春节;0428|0|“五一”;0429|0|“五一”;0501|1|“五一”;0502|1|“五一”;0503|1|“五一”;0504|1|“五一”;0505|1|“五一”;0506|1|“五一”;0507|1|“五一”;0929|0|“十一”;0930|0|“十一”;1001|1|“十一”;1002|1|“十一”;1003|1|“十一”;1004|1|“十一”;1005|1|“十一”;1006|1|“十一”;1007|1|“十一”;1229|0|元旦;1230|1|元旦;1231|1|元旦",
+  "2008": "0101|1|元旦;0202|0|春节;0203|0|春节;0206|1|春节;0207|1|春节;0208|1|春节;0209|1|春节;0210|1|春节;0211|1|春节;0212|1|春节;0404|1|清明节;0405|1|清明节;0406|1|清明节;0501|1|“五一”国际劳动节;0502|1|“五一”国际劳动节;0503|1|“五一”国际劳动节;0504|0|“五一”国际劳动节;0607|1|端午节;0608|1|端午节;0609|1|端午节;0913|1|中秋节;0914|1|中秋节;0915|1|中秋节;0927|0|国庆节;0928|0|国庆节;0929|1|国庆节;0930|1|国庆节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节",
+  "2009": "0101|1|元旦;0102|1|元旦;0103|1|元旦;0104|0|元旦;0124|0|春节;0125|1|春节;0126|1|春节;0127|1|春节;0128|1|春节;0129|1|春节;0130|1|春节;0131|1|春节;0201|0|春节;0404|1|清明节;0405|1|清明节;0406|1|清明节;0501|1|劳动节;0502|1|劳动节;0503|1|劳动节;0528|1|端午节;0529|1|端午节;0530|1|端午节;0531|0|端午节;0927|0|国庆节、中秋节;1001|1|国庆节、中秋节;1002|1|国庆节、中秋节;1003|1|国庆节、中秋节;1004|1|国庆节、中秋节;1005|1|国庆节、中秋节;1006|1|国庆节、中秋节;1007|1|国庆节、中秋节;1008|1|国庆节、中秋节;1010|0|国庆节、中秋节",
+  "2010": "0101|1|元旦;0102|1|元旦;0103|1|元旦;0213|1|春节;0214|1|春节;0215|1|春节;0216|1|春节;0217|1|春节;0218|1|春节;0219|1|春节;0220|0|春节;0221|0|春节;0403|1|清明节;0404|1|清明节;0405|1|清明节;0501|1|劳动节;0502|1|劳动节;0503|1|劳动节;0612|0|端午节;0613|0|端午节;0614|1|端午节;0615|1|端午节;0616|1|端午节;0919|0|中秋节;0922|1|中秋节;0923|1|中秋节;0924|1|中秋节;0925|0|中秋节;0926|0|国庆节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1009|0|国庆节",
+  "2011": "0101|1|元旦;0102|1|元旦;0103|1|元旦;0130|0|春节;0202|1|春节;0203|1|春节;0204|1|春节;0205|1|春节;0206|1|春节;0207|1|春节;0208|1|春节;0212|0|春节;0402|0|清明节;0403|1|清明节;0404|1|清明节;0405|1|清明节;0430|1|劳动节;0501|1|劳动节;0502|1|劳动节;0604|1|端午节;0605|1|端午节;0606|1|端午节;0910|1|中秋节;0911|1|中秋节;0912|1|中秋节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1008|0|国庆节;1009|0|国庆节;1231|0|元旦",
+  "2012": "0101|1|元旦;0102|1|元旦;0103|1|元旦;0121|0|春节;0122|1|春节;0123|1|春节;0124|1|春节;0125|1|春节;0126|1|春节;0127|1|春节;0128|1|春节;0129|0|春节;0331|0|清明节;0401|0|清明节;0402|1|清明节;0403|1|清明节;0404|1|清明节;0428|0|劳动节;0429|1|劳动节;0430|1|劳动节;0501|1|劳动节;0622|1|端午节;0623|1|端午节;0624|1|端午节;0929|0|中秋节、国庆节;0930|1|中秋节、国庆节;1001|1|中秋节、国庆节;1002|1|中秋节、国庆节;1003|1|中秋节、国庆节;1004|1|中秋节、国庆节;1005|1|中秋节、国庆节;1006|1|中秋节、国庆节;1007|1|中秋节、国庆节",
+  "2013": "0101|1|元旦;0102|1|元旦;0103|1|元旦;0105|0|元旦;0106|0|元旦;0209|1|春节;0210|1|春节;0211|1|春节;0212|1|春节;0213|1|春节;0214|1|春节;0215|1|春节;0216|0|春节;0217|0|春节;0404|1|清明节;0405|1|清明节;0406|1|清明节;0407|0|清明节;0427|0|劳动节;0428|0|劳动节;0429|1|劳动节;0430|1|劳动节;0501|1|劳动节;0608|0|端午节;0609|0|端午节;0610|1|端午节;0611|1|端午节;0612|1|端午节;0919|1|中秋节;0920|1|中秋节;0921|1|中秋节;0922|0|中秋节;0929|0|国庆节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1012|0|国庆节",
+  "2014": "0101|1|元旦;0126|0|春节;0131|1|春节;0201|1|春节;0202|1|春节;0203|1|春节;0204|1|春节;0205|1|春节;0206|1|春节;0208|0|春节;0405|1|清明节;0407|1|清明节;0501|1|劳动节;0502|1|劳动节;0503|1|劳动节;0504|0|劳动节;0602|1|端午节;0908|1|中秋节;0928|0|国庆节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1011|0|国庆节",
+  "2015": "0101|1|元旦;0102|1|元旦;0103|1|元旦;0104|0|元旦;0215|0|春节;0218|1|春节;0219|1|春节;0220|1|春节;0221|1|春节;0222|1|春节;0223|1|春节;0224|1|春节;0228|0|春节;0405|1|清明节;0406|1|清明节;0501|1|劳动节;0620|1|端午节;0622|1|端午节;0903|1|抗日战争暨世界反法西斯战争胜利70周年纪念日;0904|1|抗日战争暨世界反法西斯战争胜利70周年纪念日;0905|1|抗日战争暨世界反法西斯战争胜利70周年纪念日;0906|0|抗日战争暨世界反法西斯战争胜利70周年纪念日;0927|1|中秋节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1010|0|国庆节",
+  "2016": "0101|1|元旦;0206|0|春节;0207|1|春节;0208|1|春节;0209|1|春节;0210|1|春节;0211|1|春节;0212|1|春节;0213|1|春节;0214|0|春节;0404|1|清明节;0501|1|劳动节;0502|1|劳动节;0609|1|端午节;0610|1|端午节;0611|1|端午节;0612|0|端午节;0915|1|中秋节;0916|1|中秋节;0917|1|中秋节;0918|0|中秋节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1008|0|国庆节;1009|0|国庆节",
+  "2017": "0101|1|元旦;0102|1|元旦;0122|0|春节;0127|1|春节;0128|1|春节;0129|1|春节;0130|1|春节;0131|1|春节;0201|1|春节;0202|1|春节;0204|0|春节;0401|0|清明节;0402|1|清明节;0403|1|清明节;0404|1|清明节;0501|1|劳动节;0527|0|端午节;0528|1|端午节;0529|1|端午节;0530|1|端午节;0930|0|中秋节、国庆节;1001|1|中秋节、国庆节;1002|1|中秋节、国庆节;1003|1|中秋节、国庆节;1004|1|中秋节、国庆节;1005|1|中秋节、国庆节;1006|1|中秋节、国庆节;1007|1|中秋节、国庆节;1008|1|中秋节、国庆节",
+  "2018": "0101|1|元旦;0211|0|春节;0215|1|春节;0216|1|春节;0217|1|春节;0218|1|春节;0219|1|春节;0220|1|春节;0221|1|春节;0224|0|春节;0405|1|清明节;0406|1|清明节;0407|1|清明节;0408|0|清明节;0428|0|劳动节;0429|1|劳动节;0430|1|劳动节;0501|1|劳动节;0618|1|端午节;0924|1|中秋节;0929|0|国庆节;0930|0|国庆节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1229|0|元旦;1230|1|元旦;1231|1|元旦",
+  "2019": "0101|1|元旦;0202|0|春节;0203|0|春节;0204|1|春节;0205|1|春节;0206|1|春节;0207|1|春节;0208|1|春节;0209|1|春节;0210|1|春节;0405|1|清明节;0428|0|劳动节;0501|1|劳动节;0502|1|劳动节;0503|1|劳动节;0504|1|劳动节;0505|0|劳动节;0607|1|端午节;0913|1|中秋节;0929|0|国庆节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1012|0|国庆节",
+  "2020": "0101|1|元旦;0119|0|春节;0124|1|春节;0125|1|春节;0126|1|春节;0127|1|春节;0128|1|春节;0129|1|春节;0130|1|春节;0131|1|春节;0201|1|春节;0202|1|春节;0203|0|春节;0404|1|清明节;0405|1|清明节;0406|1|清明节;0426|0|劳动节;0501|1|劳动节;0502|1|劳动节;0503|1|劳动节;0504|1|劳动节;0505|1|劳动节;0509|0|劳动节;0625|1|端午节;0626|1|端午节;0627|1|端午节;0628|0|端午节;0927|0|国庆节、中秋节;1001|1|国庆节、中秋节;1002|1|国庆节、中秋节;1003|1|国庆节、中秋节;1004|1|国庆节、中秋节;1005|1|国庆节、中秋节;1006|1|国庆节、中秋节;1007|1|国庆节、中秋节;1008|1|国庆节、中秋节;1010|0|国庆节、中秋节",
+  "2021": "0101|1|元旦;0102|1|元旦;0103|1|元旦;0207|0|春节;0211|1|春节;0212|1|春节;0213|1|春节;0214|1|春节;0215|1|春节;0216|1|春节;0217|1|春节;0220|0|春节;0403|1|清明节;0404|1|清明节;0405|1|清明节;0425|0|劳动节;0501|1|劳动节;0502|1|劳动节;0503|1|劳动节;0504|1|劳动节;0505|1|劳动节;0508|0|劳动节;0612|1|端午节;0613|1|端午节;0614|1|端午节;0918|0|中秋节;0919|1|中秋节;0920|1|中秋节;0921|1|中秋节;0926|0|国庆节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1009|0|国庆节",
+  "2022": "0101|1|元旦;0102|1|元旦;0103|1|元旦;0129|0|春节;0130|0|春节;0131|1|春节;0201|1|春节;0202|1|春节;0203|1|春节;0204|1|春节;0205|1|春节;0206|1|春节;0402|0|清明节;0403|1|清明节;0404|1|清明节;0405|1|清明节;0424|0|劳动节;0430|1|劳动节;0501|1|劳动节;0502|1|劳动节;0503|1|劳动节;0504|1|劳动节;0507|0|劳动节;0603|1|端午节;0604|1|端午节;0605|1|端午节;0910|1|中秋节;0911|1|中秋节;0912|1|中秋节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1008|0|国庆节;1009|0|国庆节;1231|1|元旦",
+  "2023": "0101|1|元旦;0102|1|元旦;0121|1|春节;0122|1|春节;0123|1|春节;0124|1|春节;0125|1|春节;0126|1|春节;0127|1|春节;0128|0|春节;0129|0|春节;0405|1|清明节;0423|0|劳动节;0429|1|劳动节;0430|1|劳动节;0501|1|劳动节;0502|1|劳动节;0503|1|劳动节;0506|0|劳动节;0622|1|端午节;0623|1|端午节;0624|1|端午节;0625|0|端午节;0929|1|中秋节、国庆节;0930|1|中秋节、国庆节;1001|1|中秋节、国庆节;1002|1|中秋节、国庆节;1003|1|中秋节、国庆节;1004|1|中秋节、国庆节;1005|1|中秋节、国庆节;1006|1|中秋节、国庆节;1007|0|中秋节、国庆节;1008|0|中秋节、国庆节",
+  "2024": "0101|1|元旦;0204|0|春节;0210|1|春节;0211|1|春节;0212|1|春节;0213|1|春节;0214|1|春节;0215|1|春节;0216|1|春节;0217|1|春节;0218|0|春节;0404|1|清明节;0405|1|清明节;0406|1|清明节;0407|0|清明节;0428|0|劳动节;0501|1|劳动节;0502|1|劳动节;0503|1|劳动节;0504|1|劳动节;0505|1|劳动节;0511|0|劳动节;0610|1|端午节;0914|0|中秋节;0915|1|中秋节;0916|1|中秋节;0917|1|中秋节;0929|0|国庆节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1012|0|国庆节",
+  "2025": "0101|1|元旦;0126|0|春节;0128|1|春节;0129|1|春节;0130|1|春节;0131|1|春节;0201|1|春节;0202|1|春节;0203|1|春节;0204|1|春节;0208|0|春节;0404|1|清明节;0405|1|清明节;0406|1|清明节;0427|0|劳动节;0501|1|劳动节;0502|1|劳动节;0503|1|劳动节;0504|1|劳动节;0505|1|劳动节;0531|1|端午节;0601|1|端午节;0602|1|端午节;0928|0|国庆节、中秋节;1001|1|国庆节、中秋节;1002|1|国庆节、中秋节;1003|1|国庆节、中秋节;1004|1|国庆节、中秋节;1005|1|国庆节、中秋节;1006|1|国庆节、中秋节;1007|1|国庆节、中秋节;1008|1|国庆节、中秋节;1011|0|国庆节、中秋节",
+  "2026": "0101|1|元旦;0102|1|元旦;0103|1|元旦;0104|0|元旦;0214|0|春节;0215|1|春节;0216|1|春节;0217|1|春节;0218|1|春节;0219|1|春节;0220|1|春节;0221|1|春节;0222|1|春节;0223|1|春节;0228|0|春节;0404|1|清明节;0405|1|清明节;0406|1|清明节;0501|1|劳动节;0502|1|劳动节;0503|1|劳动节;0504|1|劳动节;0505|1|劳动节;0509|0|劳动节;0619|1|端午节;0620|1|端午节;0621|1|端午节;0920|0|国庆节;0925|1|中秋节;0926|1|中秋节;0927|1|中秋节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1010|0|国庆节",
+  "2027": "0101|1|元旦;0102|1|元旦;0103|1|元旦;0131|0|春节;0205|1|春节;0206|1|春节;0207|1|春节;0208|1|春节;0209|1|春节;0210|1|春节;0211|1|春节;0212|1|春节;0213|1|春节;0214|0|春节;0403|1|清明节;0404|1|清明节;0405|1|清明节;0501|1|劳动节;0502|1|劳动节;0503|1|劳动节;0504|1|劳动节;0505|1|劳动节;0508|0|劳动节;0609|1|端午节;0915|1|中秋节;0926|0|国庆节;1001|1|国庆节;1002|1|国庆节;1003|1|国庆节;1004|1|国庆节;1005|1|国庆节;1006|1|国庆节;1007|1|国庆节;1009|0|国庆节",
+};
+const CN_HOLIDAY_CACHE_KEY = "yf_holidays_v1";
+const CN_HOLIDAY_TTL = 12 * 60 * 60 * 1000;
+const CN_HOLIDAY_URLS = year => [
+  `https://cdn.jsdelivr.net/gh/NateScarlet/holiday-cn@master/${year}.json`,
+  `https://fastly.jsdelivr.net/gh/NateScarlet/holiday-cn@master/${year}.json`,
+  `https://raw.githubusercontent.com/NateScarlet/holiday-cn/master/${year}.json`
+];
+const holidays = new Map();
+const embeddedHolidayYears = new Set();
+for(const [year, raw] of Object.entries(CN_HOLIDAY_EMBEDDED)){
+  embeddedHolidayYears.add(Number(year));
+  for(const rec of raw.split(";")){
+    const [md, flag, ...nameParts] = rec.split("|");
+    const name = nameParts.join("|");
+    if(!/^\d{4}$/.test(md) || (flag !== "0" && flag !== "1") || !name) continue;
+    holidays.set(year + "-" + md.slice(0, 2) + "-" + md.slice(2), {off: flag === "1", name});
+  }
+}
+function readHolidayCache(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(CN_HOLIDAY_CACHE_KEY) || "{}");
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  }catch(_){ return {}; }
+}
+let holidayCache = readHolidayCache();
+function validHolidayEntries(days){
+  if(!Array.isArray(days)) return [];
+  return days.flatMap(d => {
+    if(!d || typeof d.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d.date) || typeof d.name !== "string" || typeof d.isOffDay !== "boolean") return [];
+    const name = d.name.trim().slice(0, 40);
+    return name ? [{date: d.date, name, isOffDay: d.isOffDay}] : [];
+  });
+}
+function applyHolidayEntries(days){
+  let changed = false;
+  for(const d of validHolidayEntries(days)){
+    const prev = holidays.get(d.date), next = {off: d.isOffDay, name: d.name};
+    if(!prev || prev.off !== next.off || prev.name !== next.name){
+      holidays.set(d.date, next);
+      changed = true;
+    }
+  }
+  return changed;
+}
+for(const [year, entry] of Object.entries(holidayCache)){
+  if(/^\d{4}$/.test(year) && entry && Array.isArray(entry.days)) applyHolidayEntries(entry.days);
+}
+function holidayFor(date){ return holidays.get(date) || null; }
+function shortHolidayName(name){
+  const first = String(name).split(/[、，,]/)[0].replace(/[“”"《》]/g, "").trim();
+  if(first.length <= 4) return first;
+  for(const key of ["元旦", "春节", "清明", "劳动", "端午", "中秋", "国庆"]){
+    if(first.includes(key)) return key === "劳动" ? "劳动节" : key + "节";
+  }
+  return first.slice(0, 4);
+}
+/* 卡片右上角角标：节假日最多两个字；调休上班日固定显示「调休」 */
+function holidayBadgeText(name){
+  const first = String(name || "").normalize("NFKC").replace(/[“”"《》\s]/g, "").split(/[、，,]/)[0];
+  if(!first) return "";
+  if(first.includes("抗日战争") || first.includes("抗战")) return "抗战";
+  return Array.from(first).slice(0, 2).join("");
+}
+const holidayAttempted = new Map();
+const holidayInflight = new Map();
+function persistHolidayCache(){
+  try{ localStorage.setItem(CN_HOLIDAY_CACHE_KEY, JSON.stringify(holidayCache)); }catch(_){}
+}
+function fetchHolidayYear(year){
+  year = Number(year);
+  if(!Number.isInteger(year) || year < 2007 || year > 2100) return Promise.resolve(false);
+  if(holidayInflight.has(year)) return holidayInflight.get(year);
+  const job = (async () => {
+    try{
+      const payload = await Promise.any(CN_HOLIDAY_URLS(year).map(async url => {
+        const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 7000);
+        try{
+          const res = await fetch(url, {signal: ctrl.signal, cache: "no-store"});
+          if(!res.ok) throw new Error("HTTP " + res.status);
+          return await res.json();
+        }finally{ clearTimeout(timer); }
+      }));
+      if(!payload || Number(payload.year) !== year) throw new Error("年份不匹配");
+      const days = validHolidayEntries(payload.days).filter(d => d.date.startsWith(year + "-") || d.date.startsWith((year - 1) + "-12-"));
+      if(!days.length) throw new Error("无数据");
+      const changed = applyHolidayEntries(days);
+      holidayCache[year] = {at: Date.now(), days};
+      persistHolidayCache();
+      return changed;
+    }catch(_){
+      return false;
+    }finally{
+      holidayAttempted.set(year, Date.now());
+      holidayInflight.delete(year);
+    }
+  })();
+  holidayInflight.set(year, job);
+  return job;
+}
+function ensureHolidayYear(year){
+  if(embeddedHolidayYears.has(year)) return;
+  const cached = holidayCache[year], tried = holidayAttempted.get(year);
+  if((cached && Date.now() - cached.at < CN_HOLIDAY_TTL) || (tried && Date.now() - tried < 10 * 60 * 1000)) return;
+  fetchHolidayYear(year).then(changed => {
+    if(changed && view === "cal" && !searchQ.trim() && !scope) renderCal();
+  });
+}
+function refreshCurrentHolidays(){
+  const nowY = new Date().getFullYear();
+  for(const y of [nowY, nowY + 1]){
+    const cached = holidayCache[y];
+    if(cached && Date.now() - cached.at < CN_HOLIDAY_TTL) continue;
+    fetchHolidayYear(y).then(changed => {
+      if(changed && view === "cal" && !searchQ.trim() && !scope) renderCal();
+    });
+  }
+}
 let diagLog = [];
 function diag(tag, msg){ try{ diagLog.push("["+new Date().toLocaleString("zh-CN")+"] "+tag+": "+msg); if(diagLog.length>200) diagLog.shift(); }catch(_){} }
 let saveTimer = null;
@@ -1202,11 +1402,25 @@ function normName(s){
   t = t.normalize("NFKC");
   return t.replace(/[\p{Cf}\p{Cc}\p{Zl}\p{Zp}\u00ad]/gu,"").replace(/\s+/g,"").trim();
 }
+const BUILTIN_TYPES = ["拍摄","后期","活动","直播","其他"];
+function normCustomType(s){
+  return Array.from(String(s??"").normalize("NFKC").replace(/\s+/g," ").trim()).slice(0,20).join("");
+}
+/* 「其他」保留紫色分类，仅把展示名称替换为自定义类型 */
+function typeLabel(g){
+  const type = g?.type || "其他";
+  return type === "其他" && g?.customType ? g.customType : type;
+}
 function sanitizeGigs(a){
   for(const g of a||[]){
     if(!g||typeof g!=="object")continue;
     if("client" in g)g.client=normName(g.client);
     if(g.status==="烂账")g.status="未结";
+    if("customType" in g){
+      const custom=normCustomType(g.customType);
+      if(g.type==="其他"&&custom&&!BUILTIN_TYPES.includes(custom))g.customType=custom;
+      else delete g.customType;
+    }
   }
   return a;
 }
@@ -1337,6 +1551,7 @@ function refreshClientList(){
   if(dl) dl.innerHTML=[...set].sort().map(c=>`<option value="${esc(c)}">`).join("");
 }
 function render(){
+  document.getElementById("searchbar").hidden=view!=="list";
   document.getElementById("privacyToggle").hidden=view!=="cal"||!!scope||!!searchQ.trim();
   autoStatus();
   document.getElementById("monthbar").style.display = (view==="cal")?"flex":"none";
@@ -1365,7 +1580,7 @@ function eventsFor(date){
 }
 function chipText(g){
   const client=privateCalendar?"***":esc(g.client||"未署名");
-  const project=privateCalendar?"****":esc(g.project||g.type||"未命名");
+  const project=privateCalendar?"****":esc(g.project||typeLabel(g)||"未命名");
   return `<b>${client}</b><span>${project}</span>`;
 }
 // Allocate across the entire timeline so week and month boundaries never reset a row.
@@ -1384,8 +1599,8 @@ function spanPositions(){
   }
   return positions;
 }
-function calendarWeek(dates,positions){
-  const data=dates.map(ds=>ds?eventsFor(ds):[]);
+function calendarWeek(dates,positions,currentMonth){
+  const data=dates.map(ds=>eventsFor(ds));
   const lanes=dates.map(()=>[]),bars=[];
   for(let col=0;col<7;col++){
     for(const {g,span} of data[col]){
@@ -1398,22 +1613,39 @@ function calendarWeek(dates,positions){
       for(let j=col;j<=end;j++)lanes[j][lane]=g;
       const label=agingGroup(g)==="烂账"?"烂账":g.status;
       const ends=dates[end]===projectEnd(g);
-      bars.push(`<div aria-hidden="true" class="span-bar chip s-${esc(label)}${ends?" ends":""}${data[col].some(e=>e.due)?" delivery-day-chip":""}" data-kind="${esc(g.type||"其他")}" style="grid-column:${col+1}/${end+2};--lane:${lane}">${chipText(g)}</div>`);
+      const outMonth=dates[col].slice(0,7)!==currentMonth&&dates[end].slice(0,7)!==currentMonth;
+      bars.push(`<div aria-hidden="true" class="span-bar chip s-${esc(label)}${ends?" ends":""}${data[col].some(e=>e.due)?" delivery-day-chip":""}${outMonth?" other-month":""}" data-kind="${esc(g.type||"其他")}" style="grid-column:${col+1}/${end+2};--lane:${lane}">${chipText(g)}</div>`);
     }
   }
-  const cells=dates.map((ds,i)=>ds?calendarDay(ds,data[i],lanes[i]):'<div class="cal-cell dim"></div>');
+  const cells=dates.map((ds,i)=>calendarDay(ds,data[i],lanes[i],currentMonth));
   const badges=data.map((entries,i)=>entries.length>3?
-    `<span class="more" aria-hidden="true" style="grid-column:${i+1}/${i+2}">+${entries.length-3}</span>`:"");
-  return `<div class="calendar-week">${cells.join("")}${bars.join("")}${badges.join("")}</div>`;
+    `<span class="more${dates[i].slice(0,7)!==currentMonth?" other-month":""}" aria-hidden="true" style="grid-column:${i+1}/${i+2}">+${entries.length-3}</span>`:"");
+  const tags=dates.map((ds,i)=>{
+    const hol=holidayFor(ds);
+    if(!hol) return "";
+    /* 多日项目色带覆盖右上角时让位给项目，避免遮挡色带文字；边框仍保留节假日/调休提示 */
+    if(lanes[i].some(Boolean)) return "";
+    const work=!hol.off;
+    return `<span aria-hidden="true" data-date="${ds}" class="day-badge ${work?"work":"off"}${ds.slice(0,7)!==currentMonth?" other-month":""}" style="grid-column:${i+1}/${i+2}">${esc(work?"调休":holidayBadgeText(hol.name))}</span>`;
+  }).join("");
+  return `<div class="calendar-week">${cells.join("")}${bars.join("")}${tags}${badges.join("")}</div>`;
 }
-function calendarDay(ds,entries,lanes){
+function calendarDay(ds,entries,lanes,currentMonth){
   const d=Number(ds.slice(-2)),n=entries.length;
   const today=ds===todayStr(),dueDay=entries.some(e=>e.due);
-  const classes=["cal-cell",today?"today":"",n?"has":"",n===2?"pair":"",n>=3?"dense":"",
-    n>3?"extra":"",dueDay?"due":""].filter(Boolean).join(" ");
-  const marks=[today?"今天":"",dueDay?"交付日":""].filter(Boolean);
-  const foot=marks.length?`<span class="day-marks">${marks.map(t=>`<span>${t}</span>`).join("")}</span>`:"";
+  const hol=holidayFor(ds);
+  const weekday=new Date(ds+"T12:00:00").getDay(),weekend=weekday===0||weekday===6;
+  const makeup=!!hol&&!hol.off,holidayRest=!!hol&&hol.off,other=ds.slice(0,7)!==currentMonth;
+  const classes=["cal-cell",other?"other-month":"",today?"today":"",n?"has":"",n===2?"pair":"",n>=3?"dense":"",
+    n>3?"extra":"",dueDay?"due":"",weekend?"weekend":"",holidayRest?"holiday-rest":"",makeup?"holiday-work":""].filter(Boolean).join(" ");
+  const marks=[];
+  if(today) marks.push('<span class="m-today">今天</span>');
+  if(dueDay) marks.push('<span class="m-due">交付日</span>');
+  const foot=marks.length?`<span class="day-marks">${marks.join("")}</span>`:"";
   const title=privateCalendar?"":entries.map(({g,due})=>[due?"交付":g.status,agingGroup(g),g.client,g.project].filter(Boolean).join(" ")).join("、");
+  const holidayLabel=hol?(hol.off?hol.name+"放假":hol.name+"调休上班"):"";
+  const fullTitle=[holidayLabel,title].filter(Boolean).join(" ");
+  const ariaLabel=[ds,today?"今天":"",dueDay?"交付日":"",holidayLabel,title].filter(Boolean).join(" ");
   const singles=entries.filter(e=>!e.span);
   const chips=Array.from({length:Math.min(3,Math.max(n,lanes.length))},(_,i)=>{
     if(lanes[i]||!singles.length)return '<span class="bar-space"></span>';
@@ -1421,20 +1653,23 @@ function calendarDay(ds,entries,lanes){
     const label=due?"交付":agingGroup(g)==="烂账"?"烂账":g.status;
     return `<span class="chip s-${esc(label)}${dueDay?" delivery-day-chip":""}" data-kind="${esc(g.type||"其他")}">${chipText(g)}</span>`;
   }).join("");
-  return `<button type="button" class="${classes}" data-date="${ds}" aria-label="${ds} ${marks.join(" ")} ${esc(title)}" title="${esc(title)}">
+  return `<button type="button" class="${classes}" data-date="${ds}" aria-label="${esc(ariaLabel)}" title="${esc(fullTitle)}">
     <span class="d">${d}</span>${chips}${foot}</button>`;
 }
 function renderCal(){
   if(curY===undefined){ const now=new Date(); curY=now.getFullYear(); curM=now.getMonth(); }
   const label=curY+"年"+(curM+1)+"月", month=curY+"-"+pad(curM+1);
   document.getElementById("monthLabel").textContent=label;
-  const first=new Date(curY,curM,1).getDay(), days=new Date(curY,curM+1,0).getDate();
+  /* 月历以周一为一周的第一天：把 getDay() 的周日=0 转成周一=0 … 周日=6 */
+  const first=(new Date(curY,curM,1).getDay()+6)%7, days=new Date(curY,curM+1,0).getDate();
   const positions=spanPositions();
-  const cells=Array.from({length:Math.ceil((first+days)/7)},(_,w)=>calendarWeek(
-    Array.from({length:7},(_,i)=>{
-      const d=w*7+i+1-first;
-      return d<1||d>days?null:month+"-"+pad(d);
-    }),positions));
+  /* 用前后月份的日期补满首尾整周；这些日期仍显示各自的项目，但卡片变暗并标记为非当月 */
+  const gridDates=Array.from({length:Math.ceil((first+days)/7)},(_,w)=>Array.from({length:7},(_,i)=>{
+    const date=new Date(curY,curM,1-first+w*7+i,12);
+    return date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate());
+  }));
+  for(const year of new Set(gridDates.flat().map(ds=>Number(ds.slice(0,4))))) ensureHolidayYear(year);
+  const cells=gridDates.map(dates=>calendarWeek(dates,positions,month));
   const rows=gigs.filter(g=>g.date.startsWith(month));
   const statuses=["已定","暂定"];
   const {card,bind}=metricCards();
@@ -1449,9 +1684,10 @@ function renderCal(){
     const {group,ratio}=settlement(gigs).find(item=>item.status===status);
     return `<div class="settlement-part ${status==="已结"?"paid":"pending"}"><span>${status}</span><strong>${calendarMoney(group)}</strong><small>按${status==="已结"?"金额":"项目"} ${percent.format(ratio)}</small></div>`;
   }).join("");
-  v.innerHTML=`<div class="cal-head">${[..."日一二三四五六"].map(d=>"<div>"+d+"</div>").join("")}</div>
+  v.innerHTML=`<div class="cal-head">${[..."一二三四五六日"].map(d=>"<div>"+d+"</div>").join("")}</div>
     <div class="cal-grid">${cells.join("")}</div>
     <div class="calendar-type-legend" aria-label="项目类型颜色对照">${["拍摄","后期","活动","直播","其他"].map(type=>`<span data-kind="${type}"><i aria-hidden="true"></i>${type}</span>`).join("")}</div>
+    <div class="calendar-holiday-legend" aria-label="日期卡片边框颜色说明"><span><i class="border-swatch rest"></i>周六日 / 法定节假日</span><span><i class="border-swatch work"></i>调休上班（换休）</span></div>
     <div class="metrics">${summaries}</div>
     <section class="settlement-summary" aria-label="历年已结与未结汇总"><div class="settlement-caption">历年收款汇总</div><div class="settlement-parts">${overall}</div></section>`;
   if(privateCalendar){
@@ -1468,6 +1704,10 @@ function showDay(date){
   const entries=eventsFor(date);
   const day=new Date(date+"T12:00:00");
   document.getElementById("dayTitle").textContent=shortDate(date)+" · 星期"+"日一二三四五六"[day.getDay()];
+  const hol=holidayFor(date),dayHoliday=document.getElementById("dayHoliday");
+  dayHoliday.hidden=!hol;
+  dayHoliday.className="day-holiday"+(hol&&!hol.off?" work":"");
+  dayHoliday.innerHTML=hol?`<i class="hol-mark${hol.off?"":" work"}">${hol.off?"休":"班"}</i><span>${esc(hol.name)}${hol.off?"放假":"调休上班（换休）"}</span>`:"";
   const items=document.getElementById("dayItems");
   items.innerHTML=entries.map(({g,due})=>projectRow(g,"",due)).join("")||'<div class="empty">这一天还没有项目</div>';
   items.querySelectorAll(".item").forEach(bindItem);
@@ -1656,7 +1896,7 @@ function projectRow(g,q="",due=false){
   const ageTag=group?`<span class="tag s-未结">未结</span><span class="tag s-${group==="烂账"?"烂账":"未结"}">${group} · ${ageDays(g)} 天</span>`:"";
   return `<button class="item s-${group==="烂账"?"烂账":status} ${due?"delivery":""}" data-id="${esc(String(g.id))}">
     <span class="row1"><span class="dt">${hl(shortDate(g.date)+(projectEnd(g)>g.date?" 至 "+projectEnd(g):""),q)} · <span class="project-name" data-kind="${esc(g.type||"其他")}">${hl(g.project||"未命名项目",q)}</span></span><span class="amt">${money([g])}</span></span>
-    <span class="meta">${ageTag||`<span class="tag s-${status}">${status}</span>`}<span class="tag" data-kind="${esc(g.type)}">${esc(g.type)}</span>${delivery}${detail}</span>
+    <span class="meta">${ageTag||`<span class="tag s-${status}">${status}</span>`}<span class="tag" data-kind="${esc(g.type||"其他")}">${esc(typeLabel(g))}</span>${delivery}${detail}</span>
     ${g.note?`<span class="notes">${hl(g.note,q)}</span>`:""}</button>`;
 }
 function dueSoon(g){
@@ -1667,10 +1907,10 @@ function dueSoon(g){
 function isTodo(g){return g.status!=="已结"||dueSoon(g)}
 function compactRow(g,due=false){
   const group=agingGroup(g),status=group||g.status;
-  const detail=[g.date,g.endDate>g.date&&g.endDate,g.client,g.company,g.project,g.status,group&&group+" · "+ageDays(g)+" 天",g.type,money([g]),g.delivery&&"交付 "+g.delivery,g.note].filter(Boolean).join(" · ");
+  const detail=[g.date,g.endDate>g.date&&g.endDate,g.client,g.company,g.project,g.status,group&&group+" · "+ageDays(g)+" 天",typeLabel(g),money([g]),g.delivery&&"交付 "+g.delivery,g.note].filter(Boolean).join(" · ");
   return `<button class="item compact" data-id="${esc(String(g.id))}" data-state="${esc(status)}" title="${esc(detail)}" aria-label="${esc(detail)}">
     <span class="compact-line"><b>${esc((due?g.delivery:g.date).slice(5))}</b><span class="project-name" data-kind="${esc(g.type||"其他")}">${esc(g.client||"—")}</span><strong class="project-name" data-kind="${esc(g.type||"其他")}">${esc(g.project||"未命名")}</strong></span>
-    <span class="compact-line"><b>${esc(status)}</b><span data-kind="${esc(g.type)}">${esc(g.type||"—")}</span><strong>${money([g])}</strong></span></button>`;
+    <span class="compact-line"><b>${esc(status)}</b><span data-kind="${esc(g.type||"其他")}">${esc(typeLabel(g)||"—")}</span><strong>${money([g])}</strong></span></button>`;
 }
 function yearGroups(rows,label="",due=false){
   const years=new Map();
@@ -1692,7 +1932,7 @@ function renderList(){
     if(scope?.period&&!g.date.startsWith(scope.period))return false;
     if(scope?.client&&clientName(g)!==scope.client)return false;
     if(scope?.status&&g.status!==scope.status)return false;
-    return !q||[g.date,g.endDate,g.delivery,g.project,g.client,g.company,g.note,g.type,g.status,agingGroup(g)].some(f=>String(f||"").toLowerCase().includes(ql));
+    return !q||[g.date,g.endDate,g.delivery,g.project,g.client,g.company,g.note,g.type,g.customType,typeLabel(g),g.status,agingGroup(g)].some(f=>String(f||"").toLowerCase().includes(ql));
   });
   const rows=matches.filter(g=>(!query||inTimeFilter(g,sfTime))&&
     (status==="全部"||(status==="待办"?isTodo(g):status===g.status))).sort((a,b)=>a.date.localeCompare(b.date));
@@ -2151,6 +2391,48 @@ function renderSet(){
 /* ---------- add / edit ---------- */
 const overlay=document.getElementById("overlay");
 let editing=null;
+let editorCustomType="",lastFixedType="拍摄";
+const typeDialog=document.getElementById("typeDialog"),typeForm=document.getElementById("typeForm"),
+  typeInput=document.getElementById("typeNameInput"),typeError=document.getElementById("typeNameError"),
+  typeSelect=document.getElementById("f_type"),customTypeHint=document.getElementById("customTypeHint");
+function refreshCustomTypeHint(){
+  const show=typeSelect.value==="其他"&&!!editorCustomType;
+  customTypeHint.hidden=!show;
+  customTypeHint.textContent=show?"具体类型："+editorCustomType:"";
+}
+function openCustomTypeDialog(){
+  typeInput.value=editorCustomType||"";
+  typeError.textContent="";typeError.hidden=true;
+  typeDialog.showModal();
+  requestAnimationFrame(()=>{typeInput.focus();typeInput.select();});
+}
+function cancelCustomTypeDialog(){
+  typeDialog.close();
+  if(!editorCustomType){typeSelect.value=lastFixedType;refreshCustomTypeHint();}
+}
+typeSelect.addEventListener("change",()=>{
+  if(typeSelect.value==="其他")openCustomTypeDialog();
+  else{lastFixedType=typeSelect.value;refreshCustomTypeHint();}
+});
+typeInput.addEventListener("input",()=>{typeError.textContent="";typeError.hidden=true;});
+typeForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  const value=normCustomType(typeInput.value);
+  if(!value){typeError.textContent="请输入项目类型";typeError.hidden=false;typeInput.focus();return;}
+  if(BUILTIN_TYPES.includes(value)){typeError.textContent="该类型已在上方列表中，请直接选择或输入其他名称";typeError.hidden=false;typeInput.focus();return;}
+  editorCustomType=value;
+  typeSelect.value="其他";
+  typeDialog.close();
+  refreshCustomTypeHint();
+  typeSelect.focus();
+});
+document.getElementById("typeDialogCancel").onclick=cancelCustomTypeDialog;
+typeDialog.addEventListener("cancel",e=>{e.preventDefault();cancelCustomTypeDialog();});
+typeDialog.addEventListener("click",e=>{
+  if(e.target!==typeDialog)return;
+  const r=typeDialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cancelCustomTypeDialog();
+});
 function openDay(date){
   setEditor({date,type:"拍摄",status:"已定"});
 }
@@ -2170,12 +2452,16 @@ function setEditor(g){
   document.getElementById("f_endDate").value=projectEnd(g);
   document.getElementById("f_startTime").value=g.startTime||"";
   document.getElementById("f_endTime").value=g.endTime||"";
+  if(typeSelect.value!=="其他"&&BUILTIN_TYPES.includes(typeSelect.value))lastFixedType=typeSelect.value;
+  editorCustomType=typeSelect.value==="其他"?normCustomType(g.customType||""):"";
+  refreshCustomTypeHint();
   refreshTimeField();
   refreshClientList();
   overlay.classList.add("show");
   overlay.querySelector(".sheet").scrollTop=0;
 }
 function closeEditor(){
+  if(typeDialog.open)typeDialog.close();
   overlay.classList.remove("show");
   if(activeDate)showDay(activeDate);
   else if(previewProjectId)showProjectPreview(previewProjectId);
@@ -2198,6 +2484,7 @@ document.getElementById("btnSave").onclick=()=>{
   const date=document.getElementById("f_date").value;
   if(!date||document.getElementById("f_endDate").value<date){ toast("请检查开始和结束日期"); return; }
   if(!validProjectTimes()){toast("同一天的结束时间需晚于起始时间，请重新选择");return;}
+  const selectedType=typeSelect.value;
   const data={
     date, client:normName(document.getElementById("f_client").value),
     endDate:document.getElementById("f_endDate").value,
@@ -2207,7 +2494,8 @@ document.getElementById("btnSave").onclick=()=>{
     delivery:document.getElementById("f_delivery").value,
     project:document.getElementById("f_project").value.trim(),
     amount:document.getElementById("f_amount").value||0,
-    type:document.getElementById("f_type").value,
+    type:selectedType,
+    customType:selectedType==="其他"?normCustomType(editorCustomType):"",
     status:document.getElementById("f_status").value,
     note:document.getElementById("f_note").value.trim()
   };
@@ -2314,7 +2602,10 @@ function parseICS(source){
       const amount=own?Number(read("金额").replace(/[¥￥,\s]/g,"")):0;
       const note=own?(description.match(/(?:^|\n)备注[：:]([\s\S]*)/)?.[1]||""):[description,get("LOCATION")&&"地点 · "+get("LOCATION"),!start.allDay&&"原日程包含具体时间，已按本地日期导入"].filter(Boolean).join("\n");
       const delivery=own&&/^\d{4}-\d{2}-\d{2}$/.test(read("交付"))?read("交付"):"";
-      rows.push({date:start.day,endDate,startTime:own&&/^([01]\d|2[0-3]):[0-5]\d$/.test(read("开始时间"))?read("开始时间"):"",endTime:own&&/^([01]\d|2[0-3]):[0-5]\d$/.test(read("结束时间"))?read("结束时间"):"",project:own?read("项目")||get("SUMMARY"):get("SUMMARY")||"未命名日程",client:own?read("对接"):"",company:own?read("公司"):"",type:own&&["拍摄","后期","活动","直播","其他"].includes(read("类型"))?read("类型"):"其他",status,amount:Number.isFinite(amount)?amount:0,note,delivery,icsUid:get("UID")});
+      const rawType=own?read("类型"):"",rawCategory=own?read("类型分类"):"";
+      const type=own&&BUILTIN_TYPES.includes(rawCategory)?rawCategory:own&&BUILTIN_TYPES.includes(rawType)?rawType:"其他";
+      const customType=own&&type==="其他"&&rawType&&!BUILTIN_TYPES.includes(rawType)?normCustomType(rawType):"";
+      rows.push({date:start.day,endDate,startTime:own&&/^([01]\d|2[0-3]):[0-5]\d$/.test(read("开始时间"))?read("开始时间"):"",endTime:own&&/^([01]\d|2[0-3]):[0-5]\d$/.test(read("结束时间"))?read("结束时间"):"",project:own?read("项目")||get("SUMMARY"):get("SUMMARY")||"未命名日程",client:own?read("对接"):"",company:own?read("公司"):"",type,customType,status,amount:Number.isFinite(amount)?amount:0,note,delivery,icsUid:get("UID")});
     }catch(e){issues.push("第 "+(i+1)+" 项「"+(get("SUMMARY")||"未命名")+"」 · "+e.message)}
   }
   return {rows,issues,total:events.length};
@@ -2442,7 +2733,7 @@ function exportICS(){
     const end=new Date(projectEnd(g)+"T12:00:00"); end.setDate(end.getDate()+1);
     const endS=`${end.getFullYear()}${pad(end.getMonth()+1)}${pad(end.getDate())}`;
     const sum=`[${g.status}] ${g.client||""} ${g.project||""} ¥${g.amount||0}`;
-    const desc=`类型：${g.type||""}\n对接：${g.client||""}\n开始时间：${g.startTime||""}\n结束时间：${g.endTime||""}\n公司：${g.company||""}\n交付：${g.delivery||""}\n项目：${g.project||""}\n金额：¥${g.amount||0}\n状态：${g.status||""}\n备注：${g.note||""}`;
+    const desc=`类型：${typeLabel(g)||""}\n类型分类：${g.type||""}\n对接：${g.client||""}\n开始时间：${g.startTime||""}\n结束时间：${g.endTime||""}\n公司：${g.company||""}\n交付：${g.delivery||""}\n项目：${g.project||""}\n金额：¥${g.amount||0}\n状态：${g.status||""}\n备注：${g.note||""}`;
     lines.push("BEGIN:VEVENT");
     lines.push(`UID:${g.id}@yf-schedule`);
     lines.push(`DTSTART;VALUE=DATE:${y}${pad(m)}${pad(d)}`);
@@ -2532,7 +2823,7 @@ sClr.addEventListener("click",()=>{
 });
 document.getElementById("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>navigate(b.dataset.v));
 document.addEventListener("keydown",e=>{
-  if(e.key!=="Escape"||monthPicker.open||timePicker.open)return;
+  if(e.key!=="Escape"||monthPicker.open||timePicker.open||typeDialog.open)return;
   if(delOverlay.classList.contains("show"))closeDel();
   else if(overlay.classList.contains("show"))closeEditor();
   else if(document.getElementById("projectPreview").classList.contains("show"))hideProjectPreview();
@@ -2600,6 +2891,7 @@ async function checkUpdate(manual){
 /* ---------- boot ---------- */
 render();
 initSync();
+refreshCurrentHolidays();
 if("serviceWorker" in navigator){ window.addEventListener("load",()=>{
   navigator.serviceWorker.register("./sw.js").catch(()=>{});
   navigator.serviceWorker.addEventListener("controllerchange", ()=>{ if(!window.__applyingUpdate) location.reload(); });
