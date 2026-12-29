@@ -159,7 +159,7 @@ nav .badge{color:#fff;box-shadow:0 0 0 1px var(--bg);text-align:center;
   #settleConfirm::backdrop{background:#0009;backdrop-filter:blur(3px)}
   #settleDescription{overflow-wrap:anywhere}
   body:has(#timePicker[open]){overflow:hidden}
-  #timePicker{width:min(370px,92vw);padding:18px;border-radius:22px;border:1px solid var(--line);color:var(--txt);background:var(--card);box-shadow:0 16px 60px #0004}
+  #timePicker{width:min(370px,92vw);padding:18px;border-radius:22px;border:1px solid var(--line);color:var(--txt);background:var(--card);box-shadow:0 16px 60px #0004;max-height:calc(100vh - 24px);overflow-y:auto}
   #timePicker::backdrop{background:#0008;backdrop-filter:blur(3px)}
   body:has(#typeDialog[open]){overflow:hidden}
   #typeDialog{width:min(380px,92vw);padding:18px;border-radius:22px;border:1px solid var(--line);color:var(--txt);background:var(--card);box-shadow:0 16px 60px #0004}
@@ -246,6 +246,18 @@ nav .badge{color:#fff;box-shadow:0 0 0 1px var(--bg);text-align:center;
     color:var(--sub);font-size:18px;cursor:pointer;font-variant-numeric:tabular-nums}
   .wheel [aria-selected=true]{color:var(--blue);font-size:23px;font-weight:700}
   @media(max-height:410px){.wheel-frame{--row:32px;margin:5px 0}}
+  .time-advanced-toggle{display:flex;align-items:center;gap:8px;width:100%;padding:9px 11px;margin:-2px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--gray-bg);color:var(--txt);font:600 13px/1.35 inherit;cursor:pointer;text-align:left}
+  .time-advanced-toggle:hover,.time-advanced-toggle[aria-expanded=true]{border-color:var(--blue)}
+  .time-advanced-summary{margin-left:auto;color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .time-advanced-arrow{display:inline-block;flex:none;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--sub);transition:transform .18s}
+  .time-advanced-toggle[aria-expanded=true] .time-advanced-arrow{transform:rotate(180deg)}
+  .time-advanced-panel{margin:0 0 14px;padding:10px 12px 11px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-align:center}
+  .time-advanced-panel[hidden]{display:none}
+  .time-advanced-title{font-size:13px;font-weight:700;color:var(--txt)}
+  .time-advanced-title small{font-size:11px;font-weight:500;color:var(--sub);margin-left:4px}
+  .time-minute-wheel{--row:44px;width:100%;height:calc(3 * var(--row));padding-block:var(--row);margin:0 auto}
+  .time-advanced-tip{font-size:11px;color:var(--sub);margin:2px 0 0;line-height:1.5}
+  @media(max-height:410px){.time-minute-wheel{--row:32px}}
   .monthbar button{font-size:30px;line-height:1}
   .cal-head,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
   .cal-head div{text-align:center;font-size:13px;font-weight:600;color:var(--sub);padding:3px 0 7px}
@@ -522,14 +534,15 @@ nav .badge{color:#fff;box-shadow:0 0 0 1px var(--bg);text-align:center;
 @media(max-width:359px){.list-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.list-grid .compact{padding-inline:6px;font-size:12px}}
 :root[data-theme=light]{.compact[data-state="已结"]{--accent:#137648}.compact[data-state="未结"],.compact[data-state="预警"]{--accent:#a25b00}}
 
-:root{--shoot:#886300;--post:#155cbb;--event:#00756f;--live:#b31c69;--other:#7638b1}
+:root{--shoot:#886300;--post:#155cbb;--event:#00756f;--live:#b31c69;--dance:#b45309;--other:#7638b1}
 :root[data-theme=dark]{
-  --shoot:#ffda58;--post:#75afff;--event:#50e2d9;--live:#ff92c6;--other:#c798ff
+  --shoot:#ffda58;--post:#75afff;--event:#50e2d9;--live:#ff92c6;--dance:#ff9f5a;--other:#c798ff
 }
 [data-kind="拍摄"],#f_type:has([data-kind="拍摄"]:checked){--kind:var(--shoot)}
 [data-kind="后期"],#f_type:has([data-kind="后期"]:checked){--kind:var(--post)}
 [data-kind="活动"],#f_type:has([data-kind="活动"]:checked){--kind:var(--event)}
 [data-kind="直播"],#f_type:has([data-kind="直播"]:checked){--kind:var(--live)}
+[data-kind="舞蹈"],#f_type:has([data-kind="舞蹈"]:checked){--kind:var(--dance)}
 [data-kind="其他"],#f_type:has([data-kind="其他"]:checked){--kind:var(--other)}
 [data-kind]:not(.chip),#f_type{color:var(--kind,var(--txt));text-decoration:underline currentColor;text-underline-offset: .17em;text-decoration-skip-ink:none}
 .compact-line [data-kind]{padding-bottom:2px;margin-bottom:-2px}
@@ -698,6 +711,12 @@ try{document.documentElement.dataset.theme=localStorage.getItem("yf_theme")==="d
   <div class="time-labels"><span>起始时间</span><span>结束时间</span></div>
   <div class="wheel-frame"><div id="startTimeWheel" class="wheel" tabindex="0" role="listbox" aria-label="起始时间"></div><div id="endTimeWheel" class="wheel" tabindex="0" role="listbox" aria-label="结束时间"></div></div>
   <p id="timeHint" class="muted" aria-live="polite"></p>
+  <button type="button" id="timeAdvancedToggle" class="time-advanced-toggle" aria-expanded="false" aria-controls="timeAdvancedPanel"><span>高级菜单</span><span id="timeAdvancedSummary" class="time-advanced-summary"></span><span class="time-advanced-arrow" aria-hidden="true"></span></button>
+  <div id="timeAdvancedPanel" class="time-advanced-panel" hidden>
+    <div class="time-advanced-title">起始分钟<small>精确到分</small></div>
+    <div id="startMinuteWheel" class="wheel time-minute-wheel" tabindex="0" role="listbox" aria-label="起始分钟"></div>
+    <p class="time-advanced-tip">滚动或点击选择 00–59 分，结束时间仍按整点。</p>
+  </div>
   <div class="age-actions"><button type="button" class="btn ghost" id="cancelTime">取消</button><button type="button" class="btn primary" id="applyTime">确定</button></div>
 </dialog>
 
@@ -761,7 +780,7 @@ try{document.documentElement.dataset.theme=localStorage.getItem("yf_theme")==="d
   <div class="field"><label for="f_client">对接客户</label><input id="f_client" list="clientList" autocomplete="off" placeholder="客户姓名"><datalist id="clientList"></datalist></div>
   <div class="field"><label for="f_time">时间<small>（选填）</small></label><input id="f_time" readonly class="wheel-input" role="button" aria-haspopup="dialog" aria-controls="timePicker" placeholder="起始—结束"><input id="f_startTime" type="hidden"><input id="f_endTime" type="hidden"><input id="f_company" type="hidden"></div>
   <div class="field"><label for="f_status">状态</label><select id="f_status"><option>已定</option><option>暂定</option><option>已结</option><option>未结</option></select></div>
-  <div class="field"><label for="f_type">类型</label><select id="f_type"><option data-kind="拍摄">拍摄</option><option data-kind="后期">后期</option><option data-kind="活动">活动</option><option data-kind="直播">直播</option><option data-kind="其他">其他</option></select><small id="customTypeHint" class="custom-type-hint" hidden></small></div>
+  <div class="field"><label for="f_type">类型</label><select id="f_type"><option data-kind="拍摄">拍摄</option><option data-kind="后期">后期</option><option data-kind="活动">活动</option><option data-kind="直播">直播</option><option data-kind="舞蹈">舞蹈</option><option data-kind="其他">其他</option></select><small id="customTypeHint" class="custom-type-hint" hidden></small></div>
   <div class="field"><label for="f_delivery">交付日期<small>（选填）</small></label><input type="text" readonly class="wheel-input" id="f_delivery" role="button" aria-label="项目交付日期" aria-haspopup="dialog" aria-controls="monthPicker" placeholder="选择日期"></div>
 </div>
 
@@ -1189,7 +1208,7 @@ const GH = {
 let syncState = {status:"off", last:null, msg:""};
 let searchQ = "";
 let sfTime = "全部", sfStatus = "全部"; /* 搜索结果的时间/状态交叉筛选，默认不筛 */
-const APP_VERSION = "1.27.1";
+const APP_VERSION = "1.28.0";
 /* ---------- 中国法定节假日与调休（换休）标记 ----------
    内置数据来源：https://github.com/NateScarlet/holiday-cn （MIT License，Copyright (c) 2019 NateScarlet）
    该数据集依据国务院办公厅每年发布的放假安排整理；内置 2007–2027 年共 712 条（含 2006-12-30/31）。
@@ -1417,7 +1436,7 @@ function normName(s){
   t = t.normalize("NFKC");
   return t.replace(/[\p{Cf}\p{Cc}\p{Zl}\p{Zp}\u00ad]/gu,"").replace(/\s+/g,"").trim();
 }
-const BUILTIN_TYPES = ["拍摄","后期","活动","直播","其他"];
+const BUILTIN_TYPES = ["拍摄","后期","活动","直播","舞蹈","其他"];
 function normCustomType(s){
   return Array.from(String(s??"").normalize("NFKC").replace(/\s+/g," ").trim()).slice(0,20).join("");
 }
@@ -1701,7 +1720,7 @@ function renderCal(){
   }).join("");
   v.innerHTML=`<div class="cal-head">${[..."一二三四五六日"].map(d=>"<div>"+d+"</div>").join("")}</div>
     <div class="cal-grid">${cells.join("")}</div>
-    <div class="calendar-type-legend" aria-label="项目类型颜色对照">${["拍摄","后期","活动","直播","其他"].map(type=>`<span data-kind="${type}"><i aria-hidden="true"></i>${type}</span>`).join("")}</div>
+    <div class="calendar-type-legend" aria-label="项目类型颜色对照">${["拍摄","后期","活动","直播","舞蹈","其他"].map(type=>`<span data-kind="${type}"><i aria-hidden="true"></i>${type}</span>`).join("")}</div>
     <div class="calendar-holiday-legend" aria-label="日期卡片边框颜色说明"><span><i class="border-swatch rest"></i>周六日 / 法定节假日</span><span><i class="border-swatch work"></i>调休上班（换休）</span></div>
     <div class="metrics">${summaries}</div>
     <section class="settlement-summary" aria-label="历年已结与未结汇总"><div class="settlement-caption">历年收款汇总</div><div class="settlement-parts">${overall}</div></section>`;
@@ -1965,7 +1984,7 @@ function renderList(){
       `<button data-filter="${kind}" aria-pressed="${current===opt}" class="${current===opt?"active":""}">${opt}</button>`).join("")}</div>`;
   }
   if(query&&!scope?.period&&!scope?.aging)html+=filters("时间",SEARCH_T_OPTS,sfTime,"time");
-  const typeSelect=`<select id="listType" aria-label="筛选项目类型">${["全部类型","拍摄","后期","活动","直播","其他"].map(type=>`<option${type===listType?" selected":""}>${type}</option>`).join("")}</select>`;
+  const typeSelect=`<select id="listType" aria-label="筛选项目类型">${["全部类型","拍摄","后期","活动","直播","舞蹈","其他"].map(type=>`<option${type===listType?" selected":""}>${type}</option>`).join("")}</select>`;
   if(!scope?.status&&!scope?.aging){
     const row=filters(query?"状态":"",query?SEARCH_S_OPTS:["待办",...SEARCH_S_OPTS],status,"status");
     html+=row.slice(0,-6)+typeSelect+"</div>";
@@ -2670,35 +2689,85 @@ function bindICSImport(){
 
 const timePicker=document.getElementById("timePicker"),timeField=document.getElementById("f_time");
 const startTimeInput=document.getElementById("f_startTime"),endTimeInput=document.getElementById("f_endTime");
+const timeAdvancedToggle=document.getElementById("timeAdvancedToggle"),timeAdvancedPanel=document.getElementById("timeAdvancedPanel"),
+  timeAdvancedSummary=document.getElementById("timeAdvancedSummary"),startMinuteWheelEl=document.getElementById("startMinuteWheel");
 const timeMinutes=text=>/^([01]\d|2[0-3]):[0-5]\d$/.test(text)?Number(text.slice(0,2))*60+Number(text.slice(3)):null;
 const timeLabel=n=>pad(n)+":00";
-let timeInitializing=false,endMinimum=0;
+const minuteLabel=n=>pad(n);
+let timeInitializing=false,endMinimum=0,startMinute=0,timeAdvancedOpen=false;
 function sameProjectDay(){return document.getElementById("f_date").value===document.getElementById("f_endDate").value}
+function startHourLabel(n){return pad(n)+":"+pad(startMinute)}
 function validProjectTimes(){
   if(!startTimeInput.value&&!endTimeInput.value)return true;
   const start=timeMinutes(startTimeInput.value),end=timeMinutes(endTimeInput.value);
   return start!==null&&end!==null&&(!sameProjectDay()||end>start);
 }
 function refreshTimeField(){timeField.value=startTimeInput.value&&endTimeInput.value?startTimeInput.value+"–"+endTimeInput.value:""}
+function durationText(minutes){
+  const h=Math.floor(minutes/60),m=minutes%60;
+  if(h&&m)return "共 "+h+" 小时 "+m+" 分钟";
+  if(h)return "共 "+h+" 小时";
+  return "共 "+m+" 分钟";
+}
 function timeChanged(){
   if(timeInitializing)return;
   const start=startTimeWheel.value(),minimum=sameProjectDay()?start+1:0;
   if(minimum!==endMinimum){timeInitializing=true;endMinimum=minimum;endTimeWheel.init(minimum,23,endTimeWheel.value());timeInitializing=false}
   const days=dayIndex(document.getElementById("f_endDate").value)-dayIndex(document.getElementById("f_date").value);
-  const duration=days*24+endTimeWheel.value()-start;
-  document.getElementById("timeHint").textContent="共 "+duration+" 小时";
+  const duration=days*1440+endTimeWheel.value()*60-(start*60+startMinute);
+  document.getElementById("timeHint").textContent=durationText(duration);
+  timeAdvancedSummary.textContent="起始 "+pad(start)+":"+pad(startMinute);
 }
-function applyProjectTime(){startTimeInput.value=timeLabel(startTimeWheel.value());endTimeInput.value=timeLabel(endTimeWheel.value());refreshTimeField();timePicker.close()}
-const timeOptions={dialog:timePicker,format:timeLabel,apply:applyProjectTime};
-const startTimeWheel=wheel("startTimeWheel","",timeChanged,timeOptions),endTimeWheel=wheel("endTimeWheel","",timeChanged,timeOptions);
+function minuteChanged(){
+  if(timeInitializing)return;
+  const next=startMinuteWheel.value();
+  if(next!==startMinute){
+    startMinute=next;
+    const hour=startTimeWheel.value();
+    timeInitializing=true;
+    startTimeWheel.init(0,sameProjectDay()?22:23,hour);
+    timeInitializing=false;
+  }
+  timeChanged();
+}
+function applyProjectTime(){
+  if(timeAdvancedOpen)startMinute=startMinuteWheel.value();
+  startTimeInput.value=startHourLabel(startTimeWheel.value());
+  endTimeInput.value=timeLabel(endTimeWheel.value());
+  refreshTimeField();timePicker.close();
+}
+function collapseTimeAdvanced(){
+  timeAdvancedOpen=false;timeAdvancedPanel.hidden=true;
+  timeAdvancedToggle.setAttribute("aria-expanded","false");
+}
+function expandTimeAdvanced(focus=true){
+  timeAdvancedPanel.hidden=false;
+  timeInitializing=true;
+  startMinuteWheel.init(0,59,startMinute);
+  timeInitializing=false;
+  timeAdvancedOpen=true;
+  timeAdvancedToggle.setAttribute("aria-expanded","true");
+  timeChanged();
+  if(focus)startMinuteWheelEl.focus({preventScroll:true});
+}
+timeAdvancedToggle.onclick=()=>{if(timeAdvancedOpen)collapseTimeAdvanced();else expandTimeAdvanced();};
+const startTimeOptions={dialog:timePicker,format:startHourLabel,apply:applyProjectTime};
+const endTimeOptions={dialog:timePicker,format:timeLabel,apply:applyProjectTime};
+const minuteTimeOptions={dialog:timePicker,format:minuteLabel,apply:applyProjectTime};
+const startTimeWheel=wheel("startTimeWheel","",timeChanged,startTimeOptions);
+const endTimeWheel=wheel("endTimeWheel","",timeChanged,endTimeOptions);
+const startMinuteWheel=wheel("startMinuteWheel","",minuteChanged,minuteTimeOptions);
 function openProjectTime(){
   timePicker.showModal();timeInitializing=true;
   const savedStart=timeMinutes(startTimeInput.value),savedEnd=timeMinutes(endTimeInput.value);
+  startMinute=savedStart===null?0:savedStart%60;
   const start=Math.min(savedStart===null?9:Math.floor(savedStart/60),sameProjectDay()?22:23);
   endMinimum=sameProjectDay()?start+1:0;
   startTimeWheel.init(0,sameProjectDay()?22:23,start);
   endTimeWheel.init(endMinimum,23,savedEnd===null?18:Math.ceil(savedEnd/60));
-  timeInitializing=false;timeChanged();document.getElementById("startTimeWheel").focus({preventScroll:true});
+  timeInitializing=false;timeChanged();
+  if(savedStart!==null&&startMinute!==0)expandTimeAdvanced();
+  else{collapseTimeAdvanced();document.getElementById("startTimeWheel").focus({preventScroll:true});}
 }
 timeField.onclick=openProjectTime;
 timeField.onkeydown=e=>{if(["Enter"," ","ArrowDown"].includes(e.key)){e.preventDefault();openProjectTime()}};
