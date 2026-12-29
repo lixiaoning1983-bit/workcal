@@ -658,12 +658,12 @@ nav .badge{color:#fff;box-shadow:0 0 0 1px var(--bg);text-align:center;
 :root{
   --cal-page:#eef7fb;--cal-date:#24343f;--cal-date-muted:#a9bac4;
   --cal-today-bg:#ffffff;--cal-today-ink:#168fc2;--cal-today-shadow:#2d7f9f33;
-  --cal-chip-mix:14%;--cal-chip-strong:19%;
+  --cal-cell-line:#cfe2ec;--cal-today-line:#8fcfe8;--cal-chip-mix:14%;--cal-chip-strong:19%;
 }
 :root[data-theme=dark]{
   --cal-page:#171819;--cal-date:#e8eef3;--cal-date-muted:#68747e;
   --cal-today-bg:#1d86b0;--cal-today-ink:#ffffff;--cal-today-shadow:#0007;
-  --cal-chip-mix:19%;--cal-chip-strong:24%;
+  --cal-cell-line:#30383f;--cal-today-line:#2f91b6;--cal-chip-mix:19%;--cal-chip-strong:24%;
 }
 body:has(#view .cal-grid){background:var(--cal-page)}
 .monthbar .m{font-size:clamp(22px,5.8vw,27px);font-weight:600;letter-spacing:-.2px;padding:3px 8px}
@@ -674,10 +674,11 @@ body:has(#view .cal-grid){background:var(--cal-page)}
 .calendar-week>.cal-cell{
   height:calc(var(--inset) + var(--date-h) + var(--gap) + 3 * var(--slot) + 2 * var(--gap) + var(--mark-space));
   padding:var(--inset) 0 var(--mark-space);gap:var(--gap);align-items:stretch;border-radius:12px;
-  border:1px solid transparent;background:transparent!important;box-shadow:none!important;
+  border:1px solid var(--cal-cell-line);background:transparent!important;box-shadow:none!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
-.cal-grid .cal-cell[data-date]:is(.today,.due){border-color:transparent}
+.cal-grid .cal-cell[data-date].today{border-color:var(--cal-today-line)}
+.cal-grid .cal-cell[data-date].due:not(.today){border-color:color-mix(in srgb,var(--red) 42%,var(--cal-cell-line))}
 @media(hover:hover){
   .cal-grid .cal-cell[data-date]:hover{background:color-mix(in srgb,var(--blue) 6%,transparent)!important}
 }
@@ -1295,7 +1296,7 @@ const GH = {
 let syncState = {status:"off", last:null, msg:""};
 let searchQ = "";
 let sfTime = "全部", sfStatus = "全部"; /* 搜索结果的时间/状态交叉筛选，默认不筛 */
-const APP_VERSION = "1.29.0";
+const APP_VERSION = "1.29.1";
 /* ---------- 中国法定节假日与调休（换休）标记 ----------
    内置数据来源：https://github.com/NateScarlet/holiday-cn （MIT License，Copyright (c) 2019 NateScarlet）
    该数据集依据国务院办公厅每年发布的放假安排整理；内置 2007–2027 年共 712 条（含 2006-12-30/31）。
