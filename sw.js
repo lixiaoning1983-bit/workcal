@@ -1,4 +1,4 @@
-const CACHE = "yf-dangan-v1291";
+const CACHE = "yf-dangan-v1300";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./fix_patch.json"];
 
 self.addEventListener("install", e => {
